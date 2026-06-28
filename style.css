@@ -1,0 +1,21 @@
+@keyframes loader{
+    0%{
+        opacity: 1;
+        transform: scale(1.025);
+    }
+    50%{
+        opacity: 0.50;
+        transform: scale(1);
+    }
+    100%{
+        opacity: 1;
+        transform: scale(1.025);
+    }
+}
+.animate{
+    animation: loader 0.8s infinite ease-in-out;
+}
+
+.home, .overview, .history, .subjects, .todos, .allwancebtn, .expensebtn{
+    transition: 0.2s;
+}

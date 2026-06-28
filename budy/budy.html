@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budy</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="px-4 lg:px-64 py-20 z-50 bg-slate-100 text-slate-900">
+
+    <div class="load hidden fixed inset-0 z-50 grid place-items-center text-center w-full h-full bg-orange-600">
+        <span class="animate text-lg rounded-lg px-4 py-2 bg-orange-400 font-bold tracking-wide mb-2">
+            Bu<span class="text-orange-600">dy</span>
+        </span>
+    </div>
+
+    <main class="hidden">
+    <header class="flex justify-between items-center z-40 bg-slate-50 p-4 lg:px-64 fixed left-0 top-0 w-full">
+        <div class="flex gap-2 items-center">
+            
+            <svg id="settingsbtn" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <circle cx="12" cy="12" r="4"/>
+        </svg><h1 class="font-bold text-lg">
+            Bu<span class="text-orange-600">dy</span>
+        </h1>
+        </div>
+        
+
+        
+        <a href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+    </header>
+
+    <aside id="sidebar" class="z-40 fixed top-0 right-0 h-screen w-72 translate-x-full bg-white shadow-md transition-transform duration-300 p-4 flex flex-col gap-4">
+
+        <div class="flex items-center justify-between">
+            <h2 class="font-bold text-lg">Settings</h2>
+            <button id="closeBtn">✕</button>
+        </div>
+            <button id="clearBtn" class="w-full rounded-lg bg-orange-600 p-4 text-white">
+                Delete All Data
+            </button>
+    
+    </aside>
+
+    <section id="homePage" class="hidden">
+        <main class="flex flex-col gap-4">
+
+            <article class="relative bg-orange-600 shadow-md rounded-lg p-4 text-white flex flex-col gap-4">
+
+                <div>
+                    <div class="flex gap-2 items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                        </svg>
+                        <span class="font-bold text-xl">Balance</span>
+                    </div>
+                    <h1 id="balanceHome" class="text-4xl font-bold"></h1>
+                </div>
+
+                <div class="flex justify-around">
+
+                    <div class="text-center">
+                        <div class="flex gap-2 items-center">
+                            <svg class="spentIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="m16 12-4-4-4 4"/>
+                                <path d="M12 16V8"/>
+                            </svg>
+                            <span class="font-bold text-md">Allowance</span>
+                        </div>
+                        <h2 id="allowanceHome" class="text-lg font-bold"></h2>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="flex gap-2 items-center">
+                            <svg class="allowanceIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 8v8"/>
+                                <path d="m8 12 4 4 4-4"/>
+                            </svg>
+                            <span class="font-bold text-md">Spent</span>
+                        </div>
+                        <h2 id="spentHome" class="text-lg font-bold"></h2>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <form id="form"
+                class="hidden w-[320px] z-50 flex flex-col gap-4 bg-slate-100 rounded-lg shadow-md p-8 fixed left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
+
+                <span id="closeModal" class="text-xl cursor-pointer absolute top-2 right-4">&times;</span>
+
+                <select id="typeInput" name="type"
+                    class="bg-slate-200 p-4 rounded-lg outline-none focus:ring-1 focus:ring-orange-600 transition duration-200">
+                    <option value="">Select a transaction</option>
+                    <option value="allowance">Allowance</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <input id="nameInput" type="text" placeholder="Name"
+                    class="bg-slate-200 p-4 rounded-lg outline-none focus:ring-1 focus:ring-orange-600 transition duration-200"
+                    required>
+
+                <input id="amountInput" type="number" placeholder="Amount"
+                    class="bg-slate-200 p-4 rounded-lg outline-none focus:ring-1 focus:ring-orange-500 transition duration-200"
+                    required step="any">
+
+                <button type="submit" class="p-4 bg-orange-600 w-full rounded-lg text-white">
+                    Add
+                </button>
+
+            </form>
+
+            <template id="transactionTemp">
+                <li class="card flex shadow-sm justify-between items-center p-4 bg-slate-100 ring-1 ring-slate-200 rounded-lg">
+                    <div class="flex gap-4 items-center">
+                        <span class="icon font-bold text-orange-600 bg-orange-200 py-2 px-4 rounded-full"></span>
+                        <div>
+                            <p class="name font-bold"></p>
+                            <p class="time opacity-60 font-semibold text-xs"></p>
+                        </div>
+                    </div>
+                    <p class="amount font-bold"></p>
+                </li>
+            </template>
+
+            <div class="flex justify-between items-center">
+                <h2 class="font-bold text-md">Recent Transactions</h2>
+                <span class="viewAll opacity-60 text-sm font-semibold cursor-pointer">View all</span>
+            </div>
+
+            <ul id="recentList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></ul>
+
+            <button id="addbtn"
+                class="fixed bg-orange-600 cursor-pointer font-light shadow-[0_4px_12px_rgba(0,0,0,0.15)] text-2xl rounded-full text-white w-12 h-12 grid place-items-center left-1/2 bottom-20 -translate-x-1/2">
+                +
+            </button>
+
+        </main>
+    </section>
+
+    <section id="overviewPage" class="flex flex-col gap-4">
+
+        <div class="grid grid-cols-2 gap-2">
+
+            <div class="bg-orange-100 border border-orange-100 rounded-2xl p-4">
+                <div class="flex items-center gap-2 text-orange-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="m16 12-4-4-4 4"/>
+                        <path d="M12 16V8"/>
+                    </svg>
+                    <span class="text-sm font-bold">Allowance</span>
+                </div>
+                <h2 id="allowanceOverview" class="mt-3 text-2xl font-bold text-slate-900"></h2>
+            </div>
+
+            <div class="bg-orange-100 border border-orange-100 rounded-2xl p-4">
+                <div class="flex items-center gap-2 text-orange-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 8v8"/>
+                        <path d="m8 12 4 4 4-4"/>
+                    </svg>
+                    <span class="text-sm font-bold">Spent</span>
+                </div>
+                <h2 id="spentOverview" class="mt-3 text-2xl font-bold text-slate-900"></h2>
+            </div>
+
+        </div>
+
+        <article class="min-w-[320px] bg-white rounded-xl p-4 border border-slate-200 shadow-md">
+
+            <div class="flex items-center gap-5">
+
+                <div id="progressCircle"
+                    class="w-28 h-28 rounded-full grid place-items-center bg-orange-200">
+
+                    <div class="w-20 h-20 bg-white rounded-full grid place-items-center">
+                        <h1 id="percentage" class="text-xl font-bold text-slate-900"></h1>
+                    </div>
+
+                </div>
+
+                <div class="flex-1 flex flex-col gap-4">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Allowance</span>
+                            <span id="allowanceValue"></span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="allowanceBar" class="h-full bg-orange-600 rounded-full w-full"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Balance</span>
+                            <span id="balanceValue"></span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="balanceBar" class="h-full bg-orange-600 rounded-full w-0"></div>
+                        </div>
+                    </div>
+
+
+
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Spent</span>
+                            <span id="spentValue"></span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="spentBar" class="h-full bg-orange-600 rounded-full w-0"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p id="overviewText" class="mt-5 text-center text-slate-500 text-sm"></p>
+
+        </article>
+
+        <div class="bg-slate-100 rounded-xl pt-1 flex gap-2">
+
+            <button class="allowancebtn w-full bg-slate-200 rounded-lg p-2 font-semibold text-slate-600">
+                Allowance
+            </button>
+
+            <button class="expensebtn w-full bg-orange-600 rounded-lg text-white p-2 font-semibold">
+                Expenses
+            </button>
+
+        </div>
+
+        <div class="flex flex-col gap-2">
+
+            <div class="flex justify-between items-center">
+                <h2 class="font-bold text-md text-slate-900">Transactions</h2>
+                <span id="transactionCount" class="text-sm text-slate-400"></span>
+            </div>
+
+            <ul id="transactionFilter" class="grid grid-cols-1 md:grid-cols-2 gap-4"></ul>
+
+        </div>
+
+    </section>
+
+    <section id="historyPage" class="hidden">
+        <h2 class="font-bold text-md mb-2">Transactions</h2>
+        <ul id="transactionList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></ul>
+    </section>
+
+    <footer id="footer"
+        class="fixed lg:px-64 bottom-0 left-0 w-full bg-slate-50 flex justify-evenly text-orange-600">
+
+        <div class="home flex w-full flex-col items-center p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+                <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <p class="text-xs">Home</p>
+        </div>
+
+        <div class="overview flex w-full flex-col items-center p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16v5"/>
+                <path d="M16 14.639V21"/>
+                <path d="M20 10.656V21"/>
+                <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/>
+                <path d="M4 18.463V21"/>
+                <path d="M8 14.656V21"/>
+            </svg>
+            <p class="text-xs">Overview</p>
+        </div>
+
+        <div class="history flex w-full flex-col items-center p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+                <path d="M12 7v5l4 2"/>
+            </svg>
+            <p class="text-xs">History</p>
+        </div>
+
+    </footer>        
+    </main>
+
+
+    <script src="app.js" type="module" defer></script>
+</body>
+</html>

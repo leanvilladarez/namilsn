@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cacu</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="../style.css">
+
+</head>
+<body class="p-4 lg:px-64 bg-slate-100">
+    <div class="load hidden fixed grid place-items-center text-center w-full height-full inset-0 z-50 bg-blue-600">
+        <span class="animate text-lg rounded-lg px-4 py-2 bg-blue-400 font-bold tracking-wide mb-2">Ca<span class="text-blue-600">cu</span>
+    </span>
+    </div>
+    <main class="hidden">
+        <form class="z-40 fixed right-0 top-0 left-0 p-4 lg:px-64 bg-slate-50">
+            <div class="flex items-center justify-between mb-2">
+                <h1 class="font-bold text-lg">Ca<span class="text-blue-600">cu</span></h1>
+                <a href="../index.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                </a>
+            </div>
+
+            <div class="flex gap-2">
+                <div class="w-full flex gap-2">
+                    <input
+                        step="any"
+                        min="1"
+                        max="10"
+                        type="number"
+                        id="units"
+                        placeholder="Units"
+                        required
+                        class="w-full p-2 rounded-lg bg-slate-100 border border-slate-200 outline-none transition duration-300 ease-in-out focus:border-blue-500 focus:ring-1 focus:ring-blue-200"
+                    >
+
+                    <input
+                        step="any"
+                        min="1"
+                        max="100"
+                        type="number"
+                        id="grade"
+                        placeholder="Grade"
+                        required
+                        class="w-full p-2 rounded-lg bg-slate-100 border border-slate-200 outline-none focus:border-blue-500 ease-in-out transition duration-300 focus:ring-1 focus:ring-blue-200"
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="py-2 px-8 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition"
+                >
+                    Add
+                </button>
+            </div>
+        </form>
+
+        <div class="list my-28 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <template>
+            <div class="card text-center p-4 rounded-xl bg-white border border-slate-200 shadow-sm flex justify-between items-center gap-4">
+                <span class="count text-blue-600 font-bold text-lg"></span>
+                <div class="flex gap-4 w-full">
+                    <p class="py-2 px-4 w-full rounded-lg bg-slate-100 text-slate-700 font-medium">Units: <span class="units outline-none"></span></p>
+
+                    <p class="py-2 px-4 w-full rounded-lg bg-blue-50 text-blue-700  font-medium">Grade: <span class="grade outline-none"></span></p>
+                </div>
+
+                <img
+                    src="https://cdn-icons-png.flaticon.com/128/2782/2782988.png"
+                    alt="delete"
+                    class="del h-5 w-5 cursor-pointer opacity-50 hover:opacity-100 transition"
+                >
+            </div>
+        </template>
+
+        <footer class="fixed right-0 bottom-0 left-0 p-4 lg:px-64 bg-slate-50">
+            <div class="result text-center py-3 rounded-xl bg-blue-600 text-white font-bold text-lg">
+                GWA: 0.00
+            </div>
+        </footer>
+
+    </main>
+    <script src="app.js" type="module" defer></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nami is an all-in-one student toolkit designed to improve productivity and organization. It includes task management, expense tracking, account storage, and a GWA calculator, providing students with a centralized workspace for their daily needs.">
+    <meta name="keywords" content="all-around student toolkit, task management, expense tracker, , account management, gwa calculator">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Siguns Villadarez">
+    <meta property="og:title" content="Nami">
+    <title>Nami</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="app.js" type="module" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col grid place-items-center">
+
+    <main class="hidden max-w-4xl w-full mx-auto p-6 sm:p-8 md:py-16 flex-grow">
+        
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Welcome!
+            </h1>
+            <p class="mt-2 text-balance text-slate-500 font-medium tracking-wide">
+                Stay organized. Get things done. Your all-in-one student toolkit.
+            </p>
+        </div>
+
+        <nav class="grid grid-cols-2 gap-4">
+
+            <a target="_blank" href="moni/moni.html" 
+               class="group relative flex flex-col md:flex-row md:items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs transition-all duration-300 ease-out hover:shadow-md hover:-translate-y-1 hover:border-slate-300">
+                <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-green-50 text-green-500 group-hover:bg-green-500 group-hover:text-white transition-colors duration-300 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-bold text-base md:text-lg group-hover:text-green-600 transition-colors">Moni</h2>
+                    <p class="text-xs text-slate-400 mt-1 md:text-sm line-clamp-3 md:line-clamp-none">Track your school subjects, assignments, and daily to-do lists.</p>
+                </div>
+            </a>
+
+            <a target="_blank" href="budy/budy.html" 
+               class="group relative flex flex-col md:flex-row md:items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs transition-all duration-300 ease-out hover:shadow-md hover:-translate-y-1 hover:border-slate-300">
+                <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-orange-50 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-bold text-base md:text-lg group-hover:text-orange-600 transition-colors">Budy</h2>
+                    <p class="text-xs text-slate-400 mt-1 md:text-sm line-clamp-3 md:line-clamp-none">See where your money goes with quick expense tracking and progress bars.</p>
+                </div>
+            </a>
+
+            <a target="_blank" href="mana/mana.html" 
+               class="group relative flex flex-col md:flex-row md:items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs transition-all duration-300 ease-out hover:shadow-md hover:-translate-y-1 hover:border-slate-300">
+                <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-violet-50 text-violet-600 group-hover:bg-violet-600 group-hover:text-white transition-colors duration-300 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-bold text-base md:text-lg group-hover:text-violet-600 transition-colors">Mana</h2>
+                    <p class="text-xs text-slate-400 mt-1 md:text-sm line-clamp-3 md:line-clamp-none">Store and manage your different accounts.</p>
+                </div>
+            </a>
+
+            <a target="_blank" href="cacu/cacu.html" 
+               class="group relative flex flex-col md:flex-row md:items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs transition-all duration-300 ease-out hover:shadow-md hover:-translate-y-1 hover:border-slate-300">
+                <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-bold text-base md:text-lg group-hover:text-blue-600 transition-colors">Cacu</h2>
+                    <p class="text-xs text-slate-400 mt-1 md:text-sm line-clamp-3 md:line-clamp-none">Calculate your school grades and check your GWA instantly.</p>
+                </div>
+            </a>
+
+            <a target="_blank" href="mala/mala.html" 
+               class="group relative flex flex-col md:flex-row md:items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs transition-all duration-300 ease-out hover:shadow-md hover:-translate-y-1 hover:border-slate-300">
+                <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-red-50 text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cooking-pot-icon lucide-cooking-pot"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-bold text-base md:text-lg group-hover:text-red-600 transition-colors">Mala</h2>
+                    <p class="text-xs text-slate-400 mt-1 md:text-sm line-clamp-3 md:line-clamp-none">Coming soon...</p>
+                </div>
+            </a>
+
+        </nav>
+    </main>
+
+    <div class="load hidden fixed inset-0 z-50 grid place-items-center text-center w-full h-full bg-[#ff9615]">
+        <span class="animate text-lg rounded-xl px-4 py-2 bg-orange-300 text-orange-600 font-bold tracking-wide shadow-md">
+            Nami
+        </span>
+    </div>
+</body>
+</html>

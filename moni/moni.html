@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moni</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-100 text-slate-900">
+
+    <div class="load hidden fixed grid place-items-center text-center w-full height-full inset-0 z-50 bg-green-500">
+        <span class="animate text-lg rounded-lg px-4 py-2 bg-green-200 font-bold tracking-wide mb-2">Mo<span class="text-green-500">ni</span>
+    </span>
+    </div>
+
+<main id="app" class="min-h-screen hidden">
+
+    <div class="p-4 lg:px-64">
+<header class="flex justify-between items-center z-40 mb-4 p-4 lg:px-64 bg-slate-50 fixed top-0 left-0 right-0">
+            <h1 class="text-lg font-bold">
+                Mo<span class="text-green-500">ni</span>
+            </h1>
+                <a href="../index.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                </a>
+        </header>
+        <section id="subjectsSection">
+
+        
+            
+            <form id="subjectForm"
+                  class="hidden z-40 w-[320px] shadow-md rounded-xl p-8 bg-white fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-4">
+
+                <span class="back absolute cursor-pointer top-2 right-4 text-xl">×</span>
+
+                <input id="subjectNameInput"
+                       class="px-4 py-3 rounded-lg bg-slate-100 border border-slate-200 text-sm outline-none focus:ring-1 focus:ring-green-500 transition-all duration-200 ease-in-out"
+                       type="text"
+                       placeholder="Add a subject..."
+                       required>
+
+                <input id="subjectScheduleInput"
+                       class="px-4 py-3 rounded-lg bg-slate-100 border border-slate-200 text-sm outline-none focus:ring-1 focus:ring-green-500 transition-all duration-200 ease-in-out"
+                       type="text"
+                       placeholder="Schedule..."
+                       required>
+
+                <button type="submit"
+                        class="bg-green-500 hover:bg-green-600 text-white font-medium py-3 rounded-lg transition-all duration-200 ease-in-out">
+                    Add subject
+                </button>
+            </form>
+
+            <div id="subjectList"
+                 class="my-16 grid grid-cols-1 md:grid-cols-2 gap-4">
+            </div>
+
+            <template id="subjectTemplate">
+                <div class="subjectCard w-full relative px-4 py-6 rounded-lg bg-white border border-slate-200 flex justify-between items-center shadow-sm">
+
+                    <div class="min-w-0">
+                        <p class="subjectName font-medium"></p>
+                        <p class="subjectSchedule text-sm font-semibold text-slate-600"></p>
+                    </div>
+
+                    <p class="subjectTaskCount text-xs absolute bottom-3 right-3 px-2 py-1 bg-green-100 text-green-600 rounded-full"></p>
+
+                    <div class="absolute top-3 right-3 flex gap-2">
+
+                        <img class="editSubject w-4 h-4 cursor-pointer transition-all duration-200 ease-in-out hover:scale-110"
+                             src="https://cdn-icons-png.flaticon.com/128/1159/1159633.png"
+                             alt="edit">
+
+                        <img class="deleteSubject w-4 h-4 cursor-pointer transition-all duration-200 ease-in-out hover:scale-110"
+                             src="https://cdn-icons-png.flaticon.com/128/1214/1214428.png"
+                             alt="delete">
+
+                    </div>
+
+                </div>
+            </template>
+
+            <span id="addbtn"
+                  class="fixed font-light bottom-20 bg-green-500 rounded-full text-white w-12 h-12 grid place-items-center cursor-pointer left-1/2 -translate-x-1/2 text-2xl shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
+                +
+            </span>
+
+        </section>
+
+        <section id="tasksSection" class="flex flex-col gap-2">
+
+            <form id="taskForm"
+                  class="z-40 p-4 lg:px-64 bg-slate-50 w-full fixed left-0 top-0 flex flex-col gap-2">
+
+                <div class="flex items-center justify-between">
+                    <h1 class="subject text-lg font-bold"></h1>
+                    <svg id="backbtn" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                </div>
+
+                <input id="taskInput"
+                       class="bg-slate-100 outline-none px-4 py-3 rounded-lg text-sm focus:ring-1 focus:ring-green-500 transition-all duration-200 ease-in-out"
+                       type="text"
+                       placeholder="Add a task..."
+                       required>
+
+                <div class="flex gap-2 items-center">
+
+                    <label class="bg-slate-100 outline-none px-4 py-3 rounded-lg text-sm" for="subjectScheduleInput">Due</label>:
+
+                    <input id="dueInput"
+                            type="date"
+                           class="grow bg-slate-100 outline-none py-3 px-4 rounded-lg text-sm focus:ring-1 focus:ring-green-500 transition-all duration-200 ease-in-out"
+                           required>
+
+                    <button type="submit"
+                            class="bg-green-500 hover:bg-green-600 text-nowrap rounded-lg px-4 py-3 text-white font-bold text-sm transition-all duration-200 ease-in-out">
+                        Add Task
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="taskList"
+                 class="mt-42 mb-16 grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            </div>
+
+            <template id="taskTemplate">
+
+                <div class="taskCard relative px-4 py-8 rounded-lg bg-white border border-slate-200 flex justify-between items-center shadow-sm">
+
+                    <div class="flex items-center gap-2">
+
+                        <input type="checkbox" class="check">
+
+                        <p class="taskName"></p>
+
+                    </div>
+
+                    <span class="dueDate text-xs absolute bottom-3 right-3 px-2 py-1 bg-green-100 text-green-600 rounded-full"></span>
+
+                    <div class="absolute top-3 right-3 flex gap-2">
+
+                        <img class="editTask w-4 h-4 cursor-pointer transition-all duration-200 ease-in-out hover:scale-110"
+                             src="https://cdn-icons-png.flaticon.com/128/1159/1159633.png"
+                             alt="edit">
+
+                        <img class="deleteTask w-4 h-4 cursor-pointer transition-all duration-200 ease-in-out hover:scale-110"
+                             src="https://cdn-icons-png.flaticon.com/128/1214/1214428.png"
+                             alt="delete">
+
+                    </div>
+
+                </div>
+
+            </template>
+
+        </section>
+
+        <section id="todosSection">
+
+            <form id="todoForm"
+                  class="z-40 p-4 lg:px-64 bg-slate-50 w-full fixed left-0 top-0 flex flex-col gap-2">
+
+                <h1 class="text-lg font-bold">Daily Todos</h1>
+
+                <div class="flex gap-2">
+
+                    <input id="todoInput"
+                           class="text-sm w-full bg-slate-100 px-4 py-3 outline-none rounded-lg focus:ring-1 focus:ring-green-500 transition-all duration-200 ease-in-out"
+                           type="text"
+                           placeholder="Add a todo..."
+                           required>
+
+                    <button type="submit"
+                            class="bg-green-500 hover:bg-green-600 text-nowrap px-4 py-3 rounded-lg text-white font-bold text-sm transition-all duration-200 ease-in-out">
+                        Add todo
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="todoList"
+                 class="mt-28 mb-16 grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            </div>
+
+            <template id="todoTemplate">
+
+                <div class="todoCard relative px-4 py-8 rounded-lg bg-white border border-slate-200 flex justify-between items-center shadow-sm">
+
+                    <div class="min-w-0 flex items-center gap-2">
+
+                        <input type="checkbox" class="check">
+
+                        <p class="todoName"></p>
+
+                    </div>
+
+                    <div class="absolute top-3 right-3 flex gap-2">
+
+                        <img class="editTodo w-4 h-4 cursor-pointer transition-all duration-200 ease-in-out hover:scale-110"
+                             src="https://cdn-icons-png.flaticon.com/128/1159/1159633.png"
+                             alt="edit">
+
+                        <img class="deleteTodo w-4 h-4 cursor-pointer transition-all duration-200 ease-in-out hover:scale-110"
+                             src="https://cdn-icons-png.flaticon.com/128/1214/1214428.png"
+                             alt="delete">
+
+                    </div>
+
+                </div>
+
+            </template>
+
+        </section>
+
+    </div>
+
+    <footer class="fixed bottom-0 left-0 right-0 flex bg-slate-50">
+
+        <div class="subjects w-full p-2 flex flex-col items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-notebook-icon lucide-notebook"><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M16 2v20"/></svg>
+            <p class="text-xs">Subjects</p>
+        </div>
+
+        <div class="todos w-full p-2 flex flex-col items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            <p class="text-xs">Todos</p>
+        </div>
+
+    </footer>
+
+</main>
+
+<script type="module" src="app.js" defer></script>
+
+</body>
+</html>

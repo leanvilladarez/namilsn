@@ -1,0 +1,41 @@
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+h1{
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+p{
+    word-break: break-word;
+    outline: none;
+}
+[contenteditable="true"]{
+    outline: none;
+}
+.check{
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid slategray;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+.check:checked{
+    background: #22c55e;
+    border-color: transparent;
+}
+.subjects, .todos{
+    color: #22c55e;
+}
+.subjects.active, .todos.active{ 
+    opacity: 1;
+}
+[alt="edit"], [alt="delete"], .subjects, .todos{
+    opacity: 0.50;
+}
+[alt="edit"]:hover, [alt="delete"]:hover{
+    opacity: 1;
+}
